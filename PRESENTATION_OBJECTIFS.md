@@ -1,6 +1,7 @@
 # **Smart City & Sustainable Mobility Analytics**
 
-> Voici la présentation du nouveau projet, sous son nouveau nom : 
+> Voici la présentation du nouveau projet, sous son nouveau nom :
+
 *   **Smart City & Sustainable Mobility Analytics**.
 
 **Changement de scope / périmètre** : l'analyse s'étend de Lyon jusqu'à Saint-Etienne, avec la vallée du gier afin de livrer une plateforme d'analyse territoriale des mobilités durables et de leur impact environnemental. 

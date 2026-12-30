@@ -119,18 +119,13 @@ def insert_event(message, event):
         latitude,
     )
 
-    print("Nombre de paramètres :", len(params))
-    print("Valeurs des coordonnées :", longitude, latitude)
+    # La transaction est validée à la sortie du bloc.
+    with psycopg.connect(**DB_CONFIG) as conn, conn.cursor() as cur:
+        cur.execute(query, params)
+        inserted = cur.rowcount
 
-    # La connexion et le curseur restent ouverts
-    # pendant toute l'exécution de la requête.
-    with psycopg.connect(**DB_CONFIG) as conn:
-        with conn.cursor() as cur:
+    return inserted
 
-            cur.execute(query, params)
-
-    # Le bloc psycopg.connect valide automatiquement
-    # la transaction si aucune exception ne survient.
 
 def main():
     if not DB_CONFIG["password"]:
@@ -155,15 +150,17 @@ def main():
             event = json.loads(message.value().decode("utf-8"))
 
             # L'insertion doit réussir avant la validation Kafka.
-            insert_event(message, event)
+            inserted = insert_event(message, event)
 
             consumer.commit(
                 message=message,
                 asynchronous=False
             )
 
+            status = "inséré" if inserted == 1 else "doublon ignoré"
+
             print(
-                "Événement enregistré : "
+                f"Événement {status} : "
                 f"partition={message.partition()}, "
                 f"offset={message.offset()}"
             )

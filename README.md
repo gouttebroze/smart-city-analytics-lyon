@@ -1,7 +1,8 @@
 # Smart City & Sustainable Mobility Analytics
-### Lyon · Gier Valley · Saint-Étienne
 
-A territorial data analytics portfolio project focused on multimodal mobility, sustainable transport and environmental monitoring across the Lyon–Gier Valley–Saint-Étienne corridor.
+## AXE Lyon -> Givors -> Vallée du Gier -> Saint-Etienne
+
+A territorial data analytics to project focused on multimodal mobility, sustainable transport and environmental monitoring across the Lyon, Givors, la vallée du Gier and Saint-Étienne corridor.
 
 > **Project status:** early implementation / proof of concept. The streaming-to-database path has previously been tested with synthetic events. Real-world source collectors and continuous ingestion are still to be implemented and validated.
 
@@ -291,7 +292,7 @@ This repository is a learning and portfolio project. Data availability, source l
 
 Le projet porte sur le corridor territorial Lyon – vallée du Gier – Saint-Étienne. Il vise à croiser des informations issues des vélos en libre-service, des transports collectifs, du ferroviaire, du trafic routier, de la qualité de l'air et de la météo afin de produire des indicateurs territoriaux et de faciliter l'analyse des mobilités.
 
-Ce projet constitue également un portfolio pratique permettant de démontrer des compétences en Python, SQL, streaming de données, bases géospatiales, qualité des données et pratiques DevOps.
+Ce projet requière des compétences de Data Analyst transverses, de la conception  (modélisation de Bases de Données,  optimisation  SQL. streaming de données, bases géospatiales, qualité des données et pratiques DevOps. Mais outre
 
 ## 2. Périmètre géographique
 
